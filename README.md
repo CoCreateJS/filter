@@ -74,7 +74,7 @@ The input supplies a query key and obtains its value from the input value. The r
 | Attribute | Purpose | Example |
 | --- | --- | --- |
 | `filter-query` | Marks an element as a filter target and resolves related controls. | `filter-query` |
-| `filter-query-key` | Adds a query field whose value comes from the element. | `filter-query-key="user_id"` |
+| `filter-query-key` | Adds a query field whose value comes from the element. | `filter-query-key="userId"` |
 | `filter-query-value` | Supplies a query value directly from an attribute. | `filter-query-value="active"` |
 | `filter-query-options` | Adds the options field for a regular-expression query. | `filter-query-options="i"` |
 | `filter-key` | Sets a key or index value used by the consuming data module. | `filter-key="page"` |
