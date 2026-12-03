@@ -496,7 +496,7 @@ function initFilterOnEvent(element) {
                     const count = responseFilter.count ?? targetFilter.count;
                     const index = responseFilter.index ?? targetFilter.index;
                     const limit = responseFilter.limit ?? targetFilter.limit;
-                    const resultType = responseData?.method?.split(".")[0];
+                    const resultType = responseData?.execute?.split(".")[1];
                     const records = resultType && Array.isArray(responseData?.[resultType])
                         ? responseData[resultType]
                         : null;
