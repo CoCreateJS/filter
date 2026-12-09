@@ -43,7 +43,8 @@ function element(value, attributes = {}, targets = []) {
             return true;
         },
         addEventListener(name, callback) { listeners.set(name, callback); },
-        input() { listeners.get('input')(); }
+        input() { listeners.get('input')(); },
+        click() { listeners.get('click')(); }
     };
 }
 
@@ -72,6 +73,23 @@ test('array input replaces $in values and empty selection removes only that cond
     assert.equal(filter.query.type, undefined);
     assert.equal(filter.query.enabled, true);
     assert.equal((await api.getFilter(target)).query.type, undefined);
+});
+
+test('load more reuses the next index from the previous response', async () => {
+    const api = await setup();
+    const target = element('', { 'filter-on': 'click', 'filter-limit': '10' });
+    await api.init(target);
+    api.filters.get(target).index = 20;
+
+    const page = await new Promise(resolve => {
+        target.setFilter = resolve;
+        target.click();
+    });
+
+    assert.equal(page.index, 20);
+    assert.equal(page.limit, 10);
+    assert.equal(page.loadMore, true);
+    assert.equal(page.overwrite, undefined);
 });
 
 test('rebuilding the target reads current checkbox group values', async () => {

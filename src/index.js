@@ -233,6 +233,7 @@ async function updateFilter(element, loadMore) {
     }
 
     for (let i = 0; i < els.length; i++) {
+        const nextIndex = filters.get(els[i])?.index;
         const filter = await getFilter(els[i]);
         if (!filter || filter.isFilter === false) continue;
 
@@ -247,6 +248,7 @@ async function updateFilter(element, loadMore) {
                     filter.limit = filterLimit;
                 }
             }
+            filter.index = nextIndex ?? filter.index;
             filter.loadMore = true;
             delete filter.overwrite;
         } else {
