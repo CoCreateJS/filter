@@ -1,6 +1,6 @@
 {
   "name": "@cocreate/filter",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Reusable JavaScript data filters for search, sorting, pagination, and list components, configured through HTML attributes or the programmatic API.",
   "keywords": [
     "javascript",

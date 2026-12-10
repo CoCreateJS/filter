@@ -1,3 +1,11 @@
+## [3.0.1](https://github.com/CoCreateJS/filter/compare/v3.0.0...v3.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **pagination:** preserve next page index ([de61c18](https://github.com/CoCreateJS/filter/commit/de61c180284c56c75e2af953367beed81c8f2dcf))
+* update dependencies and release automation ([c2c5c3b](https://github.com/CoCreateJS/filter/commit/c2c5c3b20e6d159ace570c947038b637601c9eab))
+
 # [3.0.0](https://github.com/CoCreateJS/filter/compare/v2.0.2...v3.0.0) (2026-12-04)
 
 
