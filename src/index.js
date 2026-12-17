@@ -104,7 +104,7 @@ function initElement(element) {
             initElementEvents(element);
 
             const filteredElements = element.hasAttribute("filter-query")
-                ? queryElements({ element, prefix: "filter" })
+                ? queryElements({ element, prefix: "filter-" })
                 : [element];
 
             for (const target of filteredElements) {
@@ -178,7 +178,7 @@ async function getFilter(element) {
     filter.index = 0;
 
     for (let key of elements.keys()) {
-        let filteredElement = queryElements({ element: key, prefix: "filter" });
+        let filteredElement = queryElements({ element: key, prefix: "filter-" });
         if (!filteredElement) continue;
         for (let i = 0; i < filteredElement.length; i++) {
             if (filteredElement[i] === element) {
@@ -227,7 +227,7 @@ async function updateFilter(element, loadMore) {
 
     let els = [];
     if (element.hasAttribute("filter-query")) {
-        els = queryElements({ element, prefix: "filter" });
+        els = queryElements({ element, prefix: "filter-" });
     } else if (filters.has(element)) {
         els = [element];
     }
@@ -423,7 +423,7 @@ async function setSearch(filter, element) {
         if (!filterElement.hasAttribute("filter-search")) continue;
 
         const filteredElements = filterElement.hasAttribute("filter-query")
-            ? queryElements({ element: filterElement, prefix: "filter" })
+            ? queryElements({ element: filterElement, prefix: "filter-" })
             : [filterElement];
 
         if (!filteredElements || !Array.from(filteredElements).includes(element))
@@ -489,7 +489,7 @@ function initFilterOnEvent(element) {
                 case "scroll": {
                     const targets = queryElements({
                         element: el,
-                        prefix: "filter"
+                        prefix: "filter-"
                     });
                     if (!targets.includes(element)) break;
 
